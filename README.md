@@ -14,6 +14,8 @@ pytest
 
 The rules the code follows are in `docs/`; how we work is in `CONTRIBUTING.md`.
 
+Run `incidentdesk --version` to display the installed version.
+
 ## For learners
 
 This repository is the template of the course. You work in your own copy:
