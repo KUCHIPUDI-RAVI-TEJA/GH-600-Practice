@@ -4,6 +4,7 @@ What changed for the people who use IncidentDesk: on-call engineers, support and
 
 ## Unreleased
 
+- Customer-facing incidents get the correct priority at night and during maintenance.
 - Run `incidentdesk --version` to see the installed IncidentDesk version.
 
 ## 1.4.0
