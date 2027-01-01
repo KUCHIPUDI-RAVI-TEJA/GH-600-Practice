@@ -13,6 +13,19 @@ def test_customer_facing_is_raised_one_level_during_the_day():
     assert compute_priority("major", True, chicago(2026, 10, 13, 14, 0)) == "P1"
 
 
+def test_customer_facing_is_raised_one_level_at_night():
+    assert compute_priority("major", True, chicago(2026, 10, 13, 23, 30)) == "P1"
+
+
+def test_customer_facing_is_raised_one_level_at_the_weekend():
+    assert compute_priority("major", True, chicago(2026, 10, 17, 10, 0)) == "P1"
+
+
+def test_non_customer_facing_priority_does_not_depend_on_time():
+    assert compute_priority("major", False, chicago(2026, 10, 13, 23, 30)) == "P2"
+    assert compute_priority("major", False, chicago(2026, 10, 17, 10, 0)) == "P2"
+
+
 def test_p1_stays_p1():
     assert compute_priority("critical", True, chicago(2026, 10, 13, 14, 0)) == "P1"
 
@@ -20,6 +33,13 @@ def test_p1_stays_p1():
 def test_maintenance_lowers_one_level():
     assert compute_priority("minor", False, chicago(2026, 10, 13, 14, 0), in_maintenance=True) == "P4"
     assert compute_priority("cosmetic", False, chicago(2026, 10, 13, 14, 0), in_maintenance=True) == "P4"
+
+
+def test_maintenance_follows_the_customer_facing_increase():
+    at = chicago(2026, 10, 13, 23, 30)
+    assert compute_priority("critical", True, at, in_maintenance=True) == "P2"
+    assert compute_priority("major", True, at, in_maintenance=True) == "P2"
+    assert compute_priority("cosmetic", True, at, in_maintenance=True) == "P4"
 
 
 def test_time_is_compared_in_the_service_time_zone():
