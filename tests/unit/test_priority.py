@@ -9,12 +9,30 @@ def test_severity_sets_the_starting_priority():
     assert [compute_priority(s, False, at) for s in ("critical", "major", "minor", "cosmetic")] == ["P1", "P2", "P3", "P4"]
 
 
-def test_customer_facing_is_raised_one_level_during_the_day():
+def test_customer_facing_is_raised_one_level_on_tuesday_afternoon():
     assert compute_priority("major", True, chicago(2026, 10, 13, 14, 0)) == "P1"
+
+
+def test_customer_facing_is_raised_one_level_on_tuesday_night():
+    assert compute_priority("major", True, chicago(2026, 10, 13, 23, 30)) == "P1"
+
+
+def test_customer_facing_is_raised_one_level_on_saturday_morning():
+    assert compute_priority("major", True, chicago(2026, 10, 17, 10, 0)) == "P1"
+
+
+def test_non_customer_facing_priority_is_unchanged_at_night():
+    assert compute_priority("major", False, chicago(2026, 10, 13, 23, 30)) == "P2"
 
 
 def test_p1_stays_p1():
     assert compute_priority("critical", True, chicago(2026, 10, 13, 14, 0)) == "P1"
+
+
+def test_maintenance_lowers_customer_facing_priority_after_the_p1_limit():
+    assert compute_priority("critical", True, chicago(2026, 10, 13, 14, 0), in_maintenance=True) == "P2"
+    assert compute_priority("critical", True, chicago(2026, 10, 13, 23, 30), in_maintenance=True) == "P2"
+    assert compute_priority("major", True, chicago(2026, 10, 13, 23, 30), in_maintenance=True) == "P2"
 
 
 def test_maintenance_lowers_one_level():
